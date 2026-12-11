@@ -1,0 +1,7 @@
+﻿access_token.txt
+casino.sqlite3
+*.db
+*.sqlite3
+*.bak*
+__pycache__/
+*.pyc

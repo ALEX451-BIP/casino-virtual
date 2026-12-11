@@ -1,0 +1,42 @@
+CASINO COMPARTIDO — CELU EN LA MISMA RED
+
+1. En la PC, abrir PowerShell:
+   C:\SistemaUnico\casino_db\start_casino_compartido.cmd
+
+   El script arranca el servidor en 0.0.0.0:20130.
+   Token: C:\SistemaUnico\casino_db\access_token.txt
+   Si no existe, se genera uno aleatorio.
+
+2. Buscar la IP de la PC:
+   ipconfig
+   Usar la IPv4 de la red local, ejemplo http://192.168.1.34:20130/
+   (En esta prueba la PC salió 192.168.1.34; puede cambiar.)
+
+3. Permitir Windows Firewall incoming TCP 20130 para esta red privada.
+   NO exponer este servidor a internet. No es una base con auth de usuarios completa;
+   el token protege la base, pero no procesa contraseñas de Casino en servidor.
+
+4. En el celu, conectado al mismo WiFi, abrir la URL.
+   Celu + PC + página servida por el servidor; no abrir file://.
+
+5. Entrar como admin en Casino Royal:
+   Si el usuario admin ya existe: entrar con tu clave.
+   Si no: crear miadmin, luego Admin -> Cuentas -> Hacer admin + Clave.
+   Crear cuenta normal NO te hace admin.
+
+   La cuenta admin se guarda en clave casino_v1 dentro de la base compartida.
+   No uses la clave inicial admin sin cambiarla.
+
+6. Celu -> Admin -> Datos -> Conectar / cambiar token.
+   Pegar el contenido de access_token.txt.
+   La página servida por el servidor ya apunta CASINO_DB_URL a este origen.
+
+7. Los puntos sincronizan por claves. Actualizar o cerrar/reabrir si hace falta.
+   Puntos Casino Royal, Casino Botero, Especial, Ovejas + ajustes + estadísticas.
+
+8. Hoy la sincronización es last-writer-wins por clave, sin merge.
+   Dos dispositivos jugando A LA VEZ sobre la misma cuenta pueden pisar cambios.
+   Verificado servidor + LAN local con PC IP; no verificado celu real.
+
+Recarga: solo admin. No hay auto-recarga de 1000. La recarga de Casino Royal es por cuenta;
+la recarga de Casino Botero, Especial y Ovejas es por sala, no por cuenta individual.
