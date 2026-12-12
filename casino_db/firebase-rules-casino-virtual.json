@@ -1,0 +1,50 @@
+{
+  "rules": {
+    "kioscoProData": {
+      ".read": true,
+      ".write": true
+    },
+    "kioscoData": {
+      ".read": true,
+      ".write": true
+    },
+    "kilocal": {
+      "products": {
+        ".read": true,
+        ".write": "auth != null",
+        "$pid": {
+          ".validate": "newData.hasChildren(['id','nombre']) || !newData.exists()"
+        }
+      },
+      "orders": {
+        ".read": "auth != null",
+        ".write": "auth != null",
+        "$ordId": {
+          "estadoConfirmado": {
+            ".validate": "auth != null && root.child('kilocal/admins').child(auth.uid).val() === true"
+          },
+          "mayoristaId": {
+            ".validate": "newData.isString()"
+          }
+        }
+      },
+      "mayoristas": {
+        ".read": true,
+        ".write": "auth != null && root.child('kilocal/admins').child(auth.uid).val() === true"
+      },
+      "admins": {
+        ".read": "auth != null && root.child('kilocal/admins').child(auth.uid).val() === true",
+        ".write": false
+      }
+    },
+    "casino_virtual": {
+      "state": {
+        ".read": "auth != null",
+        ".write": "auth != null",
+        "$key": {
+          ".validate": "newData.isString() || newData.val() == null"
+        }
+      }
+    }
+  }
+}
